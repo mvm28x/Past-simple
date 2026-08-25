@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Past Tense - Interactive Lesson</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #f4f7fe;
+        }
+        
+        h1, h2, h3, .font-heading {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        .tab-btn.active {
+            background-color: #4f46e5;
+            color: white;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+        }
+
+        .word-chip {
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .word-chip:hover {
+            transform: translateY(-2px);
+        }
+
+        .word-chip.selected {
+            opacity: 0.4;
+            pointer-events: none;
+        }
+
+        .drop-zone {
+            min-height: 56px;
+            border: 2px dashed #cbd5e1;
+            transition: all 0.2s ease;
+        }
+
+        .drop-zone.active {
+            border-color: #6366f1;
+            background-color: #eef2ff;
+        }
+    </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Header / Navbar -->
+    <header class="bg-indigo-600 text-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-5xl mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="bg-white/20 p-2 rounded-xl text-yellow-300">
+                    <i class="fa-solid fa-clock-rotate-left text-2xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-2xl font-bold leading-none">Simple Past Tense</h1>
+                    <p class="text-xs text-indigo-200 mt-1">Beginner English Module</p>
+                </div>
+            </div>
+
+            <!-- Navigation Tabs -->
+            <nav class="flex flex-wrap gap-2 justify-center bg-indigo-800/50 p-1.5 rounded-2xl border border-indigo-500/30">
+                <button onclick="switchTab('verbs')" id="tab-verbs" class="tab-btn active px-4 py-2 rounded-xl text-sm font-semibold transition">
+                    <i class="fa-solid fa-book-open mr-1.5"></i> 15 Verbs
+                </button>
+                <button onclick="switchTab('grammar')" id="tab-grammar" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold transition">
+                    <i class="fa-solid fa-lightbulb mr-1.5"></i> Grammar
+                </button>
+                <button onclick="switchTab('exercises')" id="tab-exercises" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold transition">
+                    <i class="fa-solid fa-pen-to-square mr-1.5"></i> Exercises (20)
+                </button>
+                <button onclick="switchTab('reading')" id="tab-reading" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold transition">
+                    <i class="fa-solid fa-book-reader mr-1.5"></i> Reading
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="max-w-5xl mx-auto px-4 py-8 flex-grow w-full">
+
+        <!-- SECTION 1: VERBS (15 VERBS) -->
+        <section id="section-verbs" class="space-y-6">
+            <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-100 flex flex-col md:flex-row items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-2xl font-bold text-indigo-900">15 Essential Past Simple Verbs</h2>
+                    <p class="text-slate-600 text-sm mt-1">Learn these regular and irregular verbs and their past simple forms.</p>
+                </div>
+                <div class="flex items-center gap-2 bg-indigo-50 px-4 py-2 rounded-2xl text-indigo-700 text-sm font-bold">
+                    <i class="fa-solid fa-layer-group"></i> 8 Regular • 7 Irregular
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="verbs-grid">
+                <!-- Verb Cards will be injected by JavaScript -->
+            </div>
+        </section>
+
+        <!-- SECTION 2: GRAMMAR GUIDE -->
+        <section id="section-grammar" class="hidden space-y-6">
+            <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-100">
+                <h2 class="text-2xl font-bold text-indigo-900 mb-2">Grammar Guide: Simple Past Tense</h2>
+                <p class="text-slate-600">We use the <strong>Simple Past</strong> to talk about actions that started and finished in the past.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Regular Verbs -->
+                <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-100 space-y-4 border-t-4 border-t-emerald-500">
+                    <div class="flex items-center gap-3">
+                        <span class="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center font-bold text-lg">1</span>
+                        <h3 class="text-xl font-bold text-slate-800">Regular Verbs (+ed)</h3>
+                    </div>
+                    <p class="text-slate-600 text-sm">Add <strong>-ed</strong> or <strong>-d</strong> to the base form of the verb.</p>
+                    <div class="bg-slate-50 p-4 rounded-2xl space-y-2 text-sm">
+                        <div class="flex justify-between border-b pb-1">
+                            <span class="text-slate-500">walk &rarr;</span>
+                            <span class="font-bold text-emerald-700">walked</span>
+                        </div>
+                        <div class="flex justify-between border-b pb-1">
+                            <span class="text-slate-500">play &rarr;</span>
+                            <span class="font-bold text-emerald-700">played</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">like &rarr;</span>
+                            <span class="font-bold text-emerald-700">liked</span>
+                        </div>
+                    </div>
+                    <div class="p-3 bg-emerald-50 text-emerald-800 rounded-xl text-xs font-semibold">
+                        Example: "I <strong>walked</strong> to school yesterday."
+                    </div>
+                </div>
+
+                <!-- Irregular Verbs -->
+                <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-100 space-y-4 border-t-4 border-t-amber-500">
+                    <div class="flex items-center gap-3">
+                        <span class="w-10 h-10 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center font-bold text-lg">2</span>
+                        <h3 class="text-xl font-bold text-slate-800">Irregular Verbs (Change Form)</h3>
+                    </div>
+                    <p class="text-slate-600 text-sm">These verbs change completely. You need to memorize them!</p>
+                    <div class="bg-slate-50 p-4 rounded-2xl space-y-2 text-sm">
+                        <div class="flex justify-between border-b pb-1">
+                            <span class="text-slate-500">go &rarr;</span>
+                            <span class="font-bold text-amber-700">went</span>
+                        </div>
+                        <div class="flex justify-between border-b pb-1">
+                            <span class="text-slate-500">eat &rarr;</span>
+                            <span class="font-bold text-amber-700">ate</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">see &rarr;</span>
+                            <span class="font-bold text-amber-700">saw</span>
+                        </div>
+                    </div>
+                    <div class="p-3 bg-amber-50 text-amber-800 rounded-xl text-xs font-semibold">
+                        Example: "She <strong>went</strong> to the supermarket."
+                    </div>
+                </div>
+            </div>
+
+            <!-- Time Expressions -->
+            <div class="bg-indigo-900 text-white p-6 rounded-3xl shadow-lg">
+                <h3 class="text-lg font-bold text-indigo-200 mb-3"><i class="fa-solid fa-calendar-days mr-2"></i>Common Past Time Expressions</h3>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center text-sm font-semibold">
+                    <div class="bg-indigo-800/80 p-3 rounded-2xl border border-indigo-700">Yesterday</div>
+                    <div class="bg-indigo-800/80 p-3 rounded-2xl border border-indigo-700">Last night</div>
+                    <div class="bg-indigo-800/80 p-3 rounded-2xl border border-indigo-700">Last week</div>
+                    <div class="bg-indigo-800/80 p-3 rounded-2xl border border-indigo-700">Two days ago</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: 20 INTERACTIVE EXERCISES -->
+        <section id="section-exercises" class="hidden space-y-8">
+            
+            <!-- Overall Progress Bar -->
+            <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-100 space-y-3">
+                <div class="flex justify-between items-center text-sm font-bold">
+                    <span class="text-slate-600">Overall Practice Score</span>
+                    <span id="score-text" class="text-indigo-600">0 / 20 Completed Correctly</span>
+                </div>
+                <div class="w-full bg-slate-100 rounded-full h-3 overflow-hidden">
+                    <div id="score-bar" class="bg-indigo-600 h-full w-0 transition-all duration-500"></div>
+                </div>
+            </div>
+
+            <!-- Part A: Multiple Choice (1-8) -->
+            <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-100 space-y-6">
+                <div class="border-b pb-4">
+                    <span class="bg-indigo-100 text-indigo-700 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wide">Part 1</span>
+                    <h3 class="text-xl font-bold text-slate-800 mt-2">Multiple Choice & Fill in the Blanks (1 - 8)</h3>
+                    <p class="text-slate-500 text-sm">Choose the correct past simple verb form to complete each sentence.</p>
+                </div>
+                <div id="mc-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- MCQ Items populated by JS -->
+                </div>
+            </div>
+
+            <!-- Part B: Sentence Builders (9-14) -->
+            <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-100 space-y-6">
+                <div class="border-b pb-4">
+                    <span class="bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wide">Part 2</span>
+                    <h3 class="text-xl font-bold text-slate-800 mt-2">Interactive Sentence Builder (9 - 14)</h3>
+                    <p class="text-slate-500 text-sm">Click the words in the correct order to build a proper past simple sentence.</p>
+                </div>
+                <div id="builder-container" class="space-y-6">
+                    <!-- Builder Items populated by JS -->
+                </div>
+            </div>
+
+            <!-- Part C: Verb Conjugation Input (15-20) -->
+            <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-100 space-y-6">
+                <div class="border-b pb-4">
+                    <span class="bg-amber-100 text-amber-700 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wide">Part 3</span>
+                    <h3 class="text-xl font-bold text-slate-800 mt-2">Write the Past Simple Form (15 - 20)</h3>
+                    <p class="text-slate-500 text-sm">Type the past tense form of the verb given in brackets.</p>
+                </div>
+                <div id="typing-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Typing Items populated by JS -->
+                </div>
+            </div>
+
+        </section>
+
+        <!-- SECTION 4: READING & COMPREHENSION -->
+        <section id="section-reading" class="hidden space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                
+                <!-- Story Panel -->
+                <div class="lg:col-span-6 bg-white p-6 rounded-3xl shadow-sm border border-slate-100 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center font-bold">
+                            <i class="fa-solid fa-book-open"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-xl font-bold text-indigo-900">Sarah's Busy Weekend</h2>
+                            <p class="text-xs text-slate-500">Short Story in Simple Past</p>
+                        </div>
+                    </div>
+
+                    <div class="prose text-slate-700 leading-relaxed text-base bg-slate-50 p-5 rounded-2xl border border-slate-200/80 space-y-3">
+                        <p>
+                            Last Saturday, Sarah <span class="bg-indigo-100 text-indigo-800 px-1.5 py-0.5 rounded font-bold">woke up</span> early at 7:00 AM. She <span class="bg-indigo-100 text-indigo-800 px-1.5 py-0.5 rounded font-bold">ate</span> a big breakfast with eggs and toast. After breakfast, she <span class="bg-indigo-100 text-indigo-800 px-1.5 py-0.5 rounded font-bold">cleaned</span> her kitchen and <span class="bg-indigo-100 text-indigo-800 px-1.5 py-0.5 rounded font-bold">washed</span> her clothes.
+                        </p>
+                        <p>
+                            In the afternoon, Sarah <span class="bg-indigo-100 text-indigo-800 px-1.5 py-0.5 rounded font-bold">walked</span> to the park. She <span class="bg-indigo-100 text-indigo-800 px-1.5 py-0.5 rounded font-bold">saw</span> her friend Emma. They <span class="bg-indigo-100 text-indigo-800 px-1.5 py-0.5 rounded font-bold">talked</span> for two hours and <span class="bg-indigo-100 text-indigo-800 px-1.5 py-0.5 rounded font-bold">drank</span> fresh orange juice.
+                        </p>
+                        <p>
+                            At night, Sarah <span class="bg-indigo-100 text-indigo-800 px-1.5 py-0.5 rounded font-bold">went</span> home and <span class="bg-indigo-100 text-indigo-800 px-1.5 py-0.5 rounded font-bold">watched</span> an entertaining movie on TV. She <span class="bg-indigo-100 text-indigo-800 px-1.5 py-0.5 rounded font-bold">felt</span> happy and tired, so she <span class="bg-indigo-100 text-indigo-800 px-1.5 py-0.5 rounded font-bold">slept</span> very well!
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Comprehension Questions -->
+                <div class="lg:col-span-6 bg-white p-6 rounded-3xl shadow-sm border border-slate-100 space-y-4">
+                    <h3 class="text-xl font-bold text-slate-800 flex items-center gap-2">
+                        <i class="fa-solid fa-circle-question text-indigo-600"></i> Reading Questions
+                    </h3>
+                    <p class="text-slate-500 text-sm">Read the story on the left and answer these 4 questions.</p>
+
+                    <div id="reading-questions-container" class="space-y-4">
+                        <!-- Reading questions populated by JS -->
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 mt-12 py-6 text-center text-xs text-slate-500">
+        <div class="max-w-5xl mx-auto px-4">
+            <p>Simple Past Tense English Module • Interactive ESL Tool</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // --- 1. DATA DEFINITIONS ---
+
+        // 15 Key Verbs
+        const verbsData = [
+            { present: "walk", past: "walked", type: "regular", icon: "fa-person-walking", sentence: "I walked in the park yesterday." },
+            { present: "play", past: "played", type: "regular", icon: "fa-gamepad", sentence: "They played soccer last night." },
+            { present: "clean", past: "cleaned", type: "regular", icon: "fa-broom", sentence: "She cleaned her room on Sunday." },
+            { present: "watch", past: "watched", type: "regular", icon: "fa-tv", sentence: "We watched a funny movie." },
+            { present: "cook", past: "cooked", type: "regular", icon: "fa-utensils", sentence: "He cooked pasta for dinner." },
+            { present: "wash", past: "washed", type: "regular", icon: "fa-soap", sentence: "I washed my car last weekend." },
+            { present: "listen", past: "listened", type: "regular", icon: "fa-headphones", sentence: "She listened to music all afternoon." },
+            { present: "talk", past: "talked", type: "regular", icon: "fa-comments", sentence: "They talked on the phone." },
+            { present: "go", past: "went", type: "irregular", icon: "fa-person-walking-arrow-right", sentence: "We went to the beach last summer." },
+            { present: "eat", past: "ate", type: "irregular", icon: "fa-burger", sentence: "He ate a big pizza last night." },
+            { present: "see", past: "saw", type: "irregular", icon: "fa-eye", sentence: "I saw a beautiful bird this morning." },
+            { present: "drink", past: "drank", type: "irregular", icon: "fa-glass-water", sentence: "She drank cold water after running." },
+            { present: "sleep", past: "slept", type: "irregular", icon: "fa-bed", sentence: "The baby slept for eight hours." },
+            { present: "buy", past: "bought", type: "irregular", icon: "fa-cart-shopping", sentence: "They bought a new car last month." },
+            { present: "wake up", past: "woke up", type: "irregular", icon: "fa-sun", sentence: "I woke up early yesterday morning." }
+        ];
+
+        // Part 1: Multiple Choice Questions (8)
+        const mcQuestions = [
+            { id: 1, text: "Yesterday, Daniel ________ soccer with his friends.", options: ["play", "played", "playes"], answer: "played" },
+            { id: 2, text: "She ________ to the supermarket two hours ago.", options: ["went", "go", "goed"], answer: "went" },
+            { id: 3, text: "We ________ a delicious pizza last night.", options: ["eated", "eat", "ate"], answer: "ate" },
+            { id: 4, text: "My parents ________ a fantastic movie yesterday.", options: ["watched", "watch", "watchings"], answer: "watched" },
+            { id: 5, text: "I ________ up early at 6:00 AM yesterday morning.", options: ["wake", "woke", "waked"], answer: "woke" },
+            { id: 6, text: "Maria ________ her room last weekend.", options: ["cleaned", "clean", "cleans"], answer: "cleaned" },
+            { id: 7, text: "He ________ a cup of coffee before work.", options: ["drank", "drinked", "drink"], answer: "drank" },
+            { id: 8, text: "They ________ a new house last month.", options: ["buyed", "bought", "buy"], answer: "bought" }
+        ];
+
+        // Part 2: Sentence Builders (6)
+        const builderQuestions = [
+            { id: 9, words: ["I", "walked", "to", "school", "yesterday"], correct: "I walked to school yesterday" },
+            { id: 10, words: ["She", "cooked", "dinner", "for", "her", "family"], correct: "She cooked dinner for her family" },
+            { id: 11, words: ["They", "went", "to", "the", "cinema", "last", "night"], correct: "They went to the cinema last night" },
+            { id: 12, words: ["He", "drank", "a", "glass", "of", "milk"], correct: "He drank a glass of milk" },
+            { id: 13, words: ["We", "saw", "a", "great", "show", "last", "week"], correct: "We saw a great show last week" },
+            { id: 14, words: ["The", "cat", "slept", "on", "the", "sofa"], correct: "The cat slept on the sofa" }
+        ];
+
+        // Part 3: Conjugation Input Questions (6)
+        const typingQuestions = [
+            { id: 15, sentence: "I (talk) ________ to my teacher after class.", verb: "talk", answer: "talked" },
+            { id: 16, sentence: "We (see) ________ a movie on Friday.", verb: "see", answer: "saw" },
+            { id: 17, sentence: "She (wash) ________ her hands carefully.", verb: "wash", answer: "washed" },
+            { id: 18, sentence: "They (sleep) ________ for ten hours.", verb: "sleep", answer: "slept" },
+            { id: 19, sentence: "He (listen) ________ to the news on the radio.", verb: "listen", answer: "listened" },
+            { id: 20, sentence: "Lucas (buy) ________ a new pair of shoes.", verb: "buy", answer: "bought" }
+        ];
+
+        // Reading Questions (4)
+        const readingQuestions = [
+            { id: "r1", text: "What time did Sarah wake up last Saturday?", options: ["6:00 AM", "7:00 AM", "8:00 AM"], answer: "7:00 AM" },
+            { id: "r2", text: "Where did Sarah walk in the afternoon?", options: ["To the supermarket", "To the park", "To the cinema"], answer: "To the park" },
+            { id: "r3", text: "Who did Sarah see at the park?", options: ["Her friend Emma", "Her teacher", "Her brother"], answer: "Her friend Emma" },
+            { id: "r4", text: "What did Sarah do at night?", options: ["She played video games", "She cooked pasta", "She watched a movie"], answer: "She watched a movie" }
+        ];
+
+        // Track completed answers
+        const userProgress = new Set();
+        const builderStates = {};
+
+        // --- 2. INITIALIZATION & RENDERING ---
+
+        window.onload = function() {
+            renderVerbs();
+            renderMCQuestions();
+            renderBuilderQuestions();
+            renderTypingQuestions();
+            renderReadingQuestions();
+        };
+
+        // Navigation Tabs switching
+        function switchTab(tabId) {
+            document.querySelectorAll('section').forEach(sec => sec.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+
+            document.getElementById(`section-${tabId}`).classList.remove('hidden');
+            document.getElementById(`tab-${tabId}`).classList.add('active');
+        }
+
+        // Render Verb Cards
+        function renderVerbs() {
+            const grid = document.getElementById('verbs-grid');
+            grid.innerHTML = verbsData.map((v) => `
+                <div class="bg-white p-5 rounded-3xl shadow-sm border border-slate-100 hover:shadow-md transition space-y-3 relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider rounded-bl-xl ${v.type === 'regular' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}">
+                        ${v.type}
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-2xl ${v.type === 'regular' ? 'bg-emerald-50 text-emerald-600' : 'bg-amber-50 text-amber-600'} flex items-center justify-center text-xl">
+                            <i class="fa-solid ${v.icon}"></i>
+                        </div>
+                        <div>
+                            <div class="text-xs text-slate-400 font-bold uppercase">Base &rarr; Past</div>
+                            <div class="text-lg font-extrabold text-slate-800">
+                                ${v.present} &rarr; <span class="${v.type === 'regular' ? 'text-emerald-600' : 'text-amber-600'}">${v.past}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-slate-600 text-xs italic bg-slate-50 p-3 rounded-2xl border border-slate-100">
+                        "${v.sentence}"
+                    </p>
+                </div>
+            `).join('');
+        }
+
+        // Render Multiple Choice Questions
+        function renderMCQuestions() {
+            const container = document.getElementById('mc-container');
+            container.innerHTML = mcQuestions.map(q => `
+                <div id="q-card-${q.id}" class="p-4 bg-slate-50 rounded-2xl border border-slate-200/80 space-y-3">
+                    <div class="flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-full bg-indigo-600 text-white flex items-center justify-center text-xs font-bold">${q.id}</span>
+                        <p class="text-sm font-bold text-slate-800">${q.text}</p>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2" id="options-${q.id}">
+                        ${q.options.map(opt => `
+                            <button onclick="checkMCAnswer(${q.id}, '${opt}', '${q.answer}')" 
+                                class="mc-btn-${q.id} py-2 px-3 bg-white hover:bg-indigo-50 text-slate-700 text-xs font-bold rounded-xl border border-slate-200 transition">
+                                ${opt}
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function checkMCAnswer(qId, selected, correct) {
+            const btns = document.querySelectorAll(`.mc-btn-${qId}`);
+            btns.forEach(btn => {
+                btn.disabled = true;
+                if (btn.innerText.trim() === correct) {
+                    btn.className = "py-2 px-3 bg-emerald-500 text-white text-xs font-bold rounded-xl border border-emerald-500";
+                } else if (btn.innerText.trim() === selected) {
+                    btn.className = "py-2 px-3 bg-rose-500 text-white text-xs font-bold rounded-xl border border-rose-500";
+                }
+            });
+
+            if (selected === correct) {
+                userProgress.add(qId);
+                updateScore();
+            }
+        }
+
+        // Render Sentence Builder Questions
+        function renderBuilderQuestions() {
+            const container = document.getElementById('builder-container');
+            container.innerHTML = builderQuestions.map(q => {
+                // Shuffle words initially
+                const shuffled = [...q.words].sort(() => Math.random() - 0.5);
+                builderStates[q.id] = { selected: [], correct: q.correct };
+
+                return `
+                    <div id="q-card-${q.id}" class="p-5 bg-slate-50 rounded-2xl border border-slate-200/80 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="w-6 h-6 rounded-full bg-emerald-600 text-white flex items-center justify-center text-xs font-bold">${q.id}</span>
+                            <button onclick="resetBuilder(${q.id})" class="text-xs text-indigo-600 font-bold hover:underline">
+                                <i class="fa-solid fa-rotate-left"></i> Reset
+                            </button>
+                        </div>
+                        
+                        <!-- Drop zone -->
+                        <div id="drop-zone-${q.id}" class="drop-zone p-3 bg-white rounded-2xl border-2 border-dashed border-slate-200 flex flex-wrap gap-2 items-center">
+                            <span class="text-xs text-slate-400 font-medium" id="placeholder-${q.id}">Click words below to form sentence...</span>
+                        </div>
+
+                        <!-- Available Word Bank -->
+                        <div id="word-bank-${q.id}" class="flex flex-wrap gap-2">
+                            ${shuffled.map((word, idx) => `
+                                <button id="word-${q.id}-${idx}" onclick="clickWord(${q.id}, '${word.replace("'", "\\'")}', 'word-${q.id}-${idx}')" 
+                                    class="word-chip bg-white border border-slate-300 text-slate-700 px-3 py-1.5 rounded-xl text-xs font-bold shadow-sm hover:border-indigo-500">
+                                    ${word}
+                                </button>
+                            `).join('')}
+                        </div>
+
+                        <div id="feedback-${q.id}" class="text-xs font-bold hidden"></div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function clickWord(qId, word, elementId) {
+            const state = builderStates[qId];
+            const dropZone = document.getElementById(`drop-zone-${qId}`);
+            const placeholder = document.getElementById(`placeholder-${qId}`);
+            const chip = document.getElementById(elementId);
+
+            if (chip.classList.contains('selected')) return;
+
+            if (placeholder) placeholder.style.display = 'none';
+
+            chip.classList.add('selected');
+            state.selected.push({ word, elementId });
+
+            // Render word in drop zone
+            const wordTag = document.createElement('span');
+            wordTag.className = "bg-indigo-100 text-indigo-800 px-3 py-1 rounded-xl text-xs font-bold flex items-center gap-1";
+            wordTag.innerText = word;
+            dropZone.appendChild(wordTag);
+
+            // Check if sentence complete
+            if (state.selected.length === state.correct.split(' ').length) {
+                const builtSentence = state.selected.map(item => item.word).join(' ');
+                const feedback = document.getElementById(`feedback-${qId}`);
+                feedback.classList.remove('hidden');
+
+                if (builtSentence === state.correct) {
+                    feedback.className = "text-xs font-bold text-emerald-600";
+                    feedback.innerHTML = '<i class="fa-solid fa-circle-check"></i> Correct Sentence!';
+                    userProgress.add(qId);
+                    updateScore();
+                } else {
+                    feedback.className = "text-xs font-bold text-rose-600";
+                    feedback.innerHTML = `<i class="fa-solid fa-circle-xmark"></i> Incorrect. Correct: "${state.correct}"`;
+                }
+            }
+        }
+
+        function resetBuilder(qId) {
+            const state = builderStates[qId];
+            state.selected = [];
+            
+            const dropZone = document.getElementById(`drop-zone-${qId}`);
+            dropZone.innerHTML = `<span class="text-xs text-slate-400 font-medium" id="placeholder-${qId}">Click words below to form sentence...</span>`;
+
+            document.querySelectorAll(`#word-bank-${qId} .word-chip`).forEach(chip => {
+                chip.classList.remove('selected');
+            });
+
+            const feedback = document.getElementById(`feedback-${qId}`);
+            feedback.classList.add('hidden');
+        }
+
+        // Render Typing Questions
+        function renderTypingQuestions() {
+            const container = document.getElementById('typing-container');
+            container.innerHTML = typingQuestions.map(q => `
+                <div id="q-card-${q.id}" class="p-4 bg-slate-50 rounded-2xl border border-slate-200/80 space-y-3">
+                    <div class="flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-full bg-amber-600 text-white flex items-center justify-center text-xs font-bold">${q.id}</span>
+                        <p class="text-sm font-bold text-slate-800">${q.sentence}</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <input type="text" id="type-input-${q.id}" placeholder="Type past tense of '${q.verb}'" 
+                            class="flex-grow px-3 py-2 bg-white text-xs border border-slate-200 rounded-xl focus:outline-none focus:border-indigo-500 font-bold" />
+                        <button onclick="checkTypingAnswer(${q.id}, '${q.answer}')" class="px-4 py-2 bg-indigo-600 text-white text-xs font-bold rounded-xl hover:bg-indigo-700 transition">
+                            Check
+                        </button>
+                    </div>
+                    <div id="typing-feedback-${q.id}" class="text-xs font-bold hidden"></div>
+                </div>
+            `).join('');
+        }
+
+        function checkTypingAnswer(qId, correctAnswer) {
+            const input = document.getElementById(`type-input-${qId}`);
+            const feedback = document.getElementById(`typing-feedback-${qId}`);
+            const userVal = input.value.trim().toLowerCase();
+
+            feedback.classList.remove('hidden');
+
+            if (userVal === correctAnswer.toLowerCase()) {
+                feedback.className = "text-xs font-bold text-emerald-600";
+                feedback.innerHTML = '<i class="fa-solid fa-circle-check"></i> Excellent!';
+                input.disabled = true;
+                userProgress.add(qId);
+                updateScore();
+            } else {
+                feedback.className = "text-xs font-bold text-rose-600";
+                feedback.innerHTML = `<i class="fa-solid fa-circle-xmark"></i> Try again! (Correct: ${correctAnswer})`;
+            }
+        }
+
+        // Render Reading Questions
+        function renderReadingQuestions() {
+            const container = document.getElementById('reading-questions-container');
+            container.innerHTML = readingQuestions.map(q => `
+                <div class="p-4 bg-slate-50 rounded-2xl border border-slate-200/80 space-y-3">
+                    <p class="text-sm font-bold text-slate-800">${q.text}</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2" id="rq-options-${q.id}">
+                        ${q.options.map(opt => `
+                            <button onclick="checkReadingAnswer('${q.id}', '${opt}', '${q.answer}')" 
+                                class="rq-btn-${q.id} py-2 px-3 bg-white text-slate-700 text-xs font-bold rounded-xl border border-slate-200 hover:bg-indigo-50 transition text-left">
+                                ${opt}
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function checkReadingAnswer(qId, selected, correct) {
+            const btns = document.querySelectorAll(`.rq-btn-${qId}`);
+            btns.forEach(btn => {
+                btn.disabled = true;
+                if (btn.innerText.trim() === correct) {
+                    btn.className = "py-2 px-3 bg-emerald-500 text-white text-xs font-bold rounded-xl border border-emerald-500 text-left";
+                } else if (btn.innerText.trim() === selected) {
+                    btn.className = "py-2 px-3 bg-rose-500 text-white text-xs font-bold rounded-xl border border-rose-500 text-left";
+                }
+            });
+        }
+
+        // Score update helper
+        function updateScore() {
+            const score = userProgress.size;
+            document.getElementById('score-text').innerText = `${score} / 20 Completed Correctly`;
+            const percentage = (score / 20) * 100;
+            document.getElementById('score-bar').style.width = `${percentage}%`;
+
+            if (score === 20) {
+                confetti({
+                    particleCount: 100,
+                    spread: 70,
+                    origin: { y: 0.6 }
+                });
+            }
+        }
+    </script>
+</body>
+</html>
